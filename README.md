@@ -47,13 +47,12 @@ zIp k 3:
 
 ## 📦 3. Cấu Trúc Thư Mục Dự Án
 
-Dự án được phân tách thành 3 tệp nén `.zip` độc lập để dễ dàng quản lý và phân phối lên trang web tải về:
+Dự án được phân tách thành 2 tệp nén `.zip` độc lập để dễ dàng quản lý và phân phối lên trang web tải về:
 
 ```text
 alienpy-project/
 ├── 1-interpreter-cli/   --> Đóng gói thành `alien_compiler.zip` (Chứa Trình thông dịch & Bộ cài PATH)
 ├── 2-vscode-extension/  --> Đóng gói thành `alien_extension.zip` (Chứa mã nguồn extension VS Code)
-└── 3-distribution-web/  --> Đóng gói thành `alien_web.zip` (Chứa mã nguồn trang web Render/Netlify)
 ```
 
 ---
