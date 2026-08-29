@@ -1,0 +1,16 @@
+Zip greet(name):
+    zip name == "Alien":
+        ZAP("Chao mung nguoi anh em!")
+    zim:
+        ZAP("Xin chao, " + name)
+
+greet("Alien")
+greet("Trai Dat")
+
+zIp i 5:
+    ZAP("Dem so: " + str(i))
+
+count = 0
+zem count < 3:
+    ZAP("zip khong bi dich vi no nam trong chuoi nay")
+    count = count + 1
