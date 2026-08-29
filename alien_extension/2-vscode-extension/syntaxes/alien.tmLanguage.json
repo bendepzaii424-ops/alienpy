@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AlienPy",
+  "scopeName": "source.alienpy",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#zip-for-loop" },
+    { "include": "#keywords" },
+    { "include": "#numbers" },
+    { "include": "#function-def" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.alienpy",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.alienpy",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.alienpy", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.alienpy",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.alienpy", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "zip-for-loop": {
+      "comment": "Cú pháp vòng lặp đặc biệt: zIp <bien> <so>:  (tương đương for..in range)",
+      "match": "\\b(zIp)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z0-9_]+)\\s*(:)",
+      "captures": {
+        "1": { "name": "keyword.control.loop.zip-for.alienpy" },
+        "2": { "name": "variable.parameter.loop.alienpy" },
+        "3": { "name": "constant.numeric.range.alienpy" },
+        "4": { "name": "punctuation.section.block.begin.alienpy" }
+      }
+    },
+    "function-def": {
+      "comment": "Zip = def : Zip tenHam(tham_so):",
+      "match": "\\b(Zip)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.other.function-def.alienpy" },
+        "2": { "name": "entity.name.function.alienpy" }
+      }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "comment": "zip = if (chu thuong)",
+          "name": "keyword.control.conditional.zip-if.alienpy",
+          "match": "\\bzip\\b"
+        },
+        {
+          "comment": "zim = else",
+          "name": "keyword.control.conditional.zim-else.alienpy",
+          "match": "\\bzim\\b"
+        },
+        {
+          "comment": "zem = while",
+          "name": "keyword.control.loop.zem-while.alienpy",
+          "match": "\\bzem\\b"
+        },
+        {
+          "comment": "ZAP = print (chu hoa toan bo)",
+          "name": "support.function.builtin.zap-print.alienpy",
+          "match": "\\bZAP\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.alienpy",
+          "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+        }
+      ]
+    }
+  }
+}

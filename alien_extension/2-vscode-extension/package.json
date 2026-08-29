@@ -1,0 +1,60 @@
+{
+  "name": "alienpy-language",
+  "displayName": "AlienPy Language Support",
+  "description": "Syntax highlighting và chạy chương trình AlienPy (.alien) ngay trong VS Code.",
+  "version": "1.0.0",
+  "publisher": "alienpy-dev",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:alienpy"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "alienpy",
+        "aliases": [
+          "AlienPy",
+          "alienpy"
+        ],
+        "extensions": [
+          ".alien"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "alienpy",
+        "scopeName": "source.alienpy",
+        "path": "./syntaxes/alien.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "alienpy.runFile",
+        "title": "👽 AlienPy: Run File"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "alienpy.runFile",
+          "when": "resourceLangId == alienpy",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo \"No build step required\""
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.24.0"
+  }
+}
